@@ -3,41 +3,41 @@
 namespace Piwik\Plugins\OpenTelemetry\Handler;
 
 use Monolog\Handler\AbstractProcessingHandler;
+use Monolog\LogRecord as MonologRecord;
 use OpenTelemetry\API\Globals;
 use OpenTelemetry\API\Logs\LogRecord;
 use Piwik\Plugins\OpenTelemetry\OpenTelemetry;
 
 class OpenTelemetryHandler extends AbstractProcessingHandler
 {
-    protected function write(array $record): void
+    protected function write(MonologRecord $record): void
     {
         $otelLogger = Globals::loggerProvider()
           ->getLogger('matomo');
 
         $attributes = [];
-        $attributes['monolog.channel'] = (string) ($record['channel'] ?? 'piwik');
-        $attributes['monolog.level']   = (string) ($record['level_name'] ?? 'DEBUG');
+        $levelName = $record->level->getName();
+        $attributes['monolog.channel'] = $record->channel;
+        $attributes['monolog.level']   = $levelName;
 
-        if (!empty($record['context']) && is_array($record['context'])) {
-            foreach ($record['context'] as $key => $value) {
-                $key = is_string($key) ? $key : 'context_' . $key;
-                if (OpenTelemetry::isSecretName($key)) {
-                    $attributes['context.' . $key] = OpenTelemetry::MASK;
-                } elseif (is_scalar($value)) {
-                    $attributes['context.' . $key] = $value;
-                } else {
-                    $attributes['context.' . $key] = json_encode($value);
-                }
+        foreach ($record->context as $key => $value) {
+            $key = is_string($key) ? $key : 'context_' . $key;
+            if (OpenTelemetry::isSecretName($key)) {
+                $attributes['context.' . $key] = OpenTelemetry::MASK;
+            } elseif (is_scalar($value)) {
+                $attributes['context.' . $key] = $value;
+            } else {
+                $attributes['context.' . $key] = json_encode($value);
             }
         }
 
         $logRecord = (new LogRecord())
-          ->setBody((string) $record['message'])
-          ->setSeverityText($record['level_name'])
-          ->setSeverityNumber($this->mapLevel($record['level_name']))
+          ->setBody($record->message)
+          ->setSeverityText($levelName)
+          ->setSeverityNumber($this->mapLevel($levelName))
           ->setAttributes($attributes)
           ->setTimestamp(
-              (int) ($record['datetime']->getTimestamp() * 1_000_000_000)
+              (int) ($record->datetime->getTimestamp() * 1_000_000_000)
           );
 
         $otelLogger->emit($logRecord);

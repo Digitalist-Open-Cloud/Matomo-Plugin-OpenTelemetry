@@ -3,6 +3,7 @@
 namespace Piwik\Plugins\OpenTelemetry\tests\Integration;
 
 use Exception;
+use Monolog\Level;
 use Monolog\Logger;
 use OpenTelemetry\API\Globals;
 use OpenTelemetry\API\Trace\Propagation\TraceContextPropagator;
@@ -195,7 +196,7 @@ class TelemetryTest extends IntegrationTestCase
 
     public function testALogEntryIsSentWithoutSecretsInItsContext()
     {
-        $logger = new Logger('matomo', [new OpenTelemetryHandler(Logger::DEBUG)]);
+        $logger = new Logger('matomo', [new OpenTelemetryHandler(Level::Debug)]);
 
         $logger->warning('Could not reach the server', ['token_auth' => 'abc123', 'password' => 'hunter2', 'idSite' => 3, 'list' => ['a', 'b']]);
 

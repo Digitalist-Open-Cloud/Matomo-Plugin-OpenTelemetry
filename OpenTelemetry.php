@@ -21,6 +21,7 @@
 
 namespace Piwik\Plugins\OpenTelemetry;
 
+use Monolog\Level;
 use Monolog\Logger;
 use OpenTelemetry\API\Globals;
 use OpenTelemetry\API\Trace\SpanInterface;
@@ -102,7 +103,7 @@ class OpenTelemetry extends Plugin
     {
         $logger = StaticContainer::get('Psr\Log\LoggerInterface');
         if ($logger instanceof Logger) {
-            $logger->pushHandler(new OpenTelemetryHandler(Logger::DEBUG));
+            $logger->pushHandler(new OpenTelemetryHandler(Level::Debug));
         }
     }
 
