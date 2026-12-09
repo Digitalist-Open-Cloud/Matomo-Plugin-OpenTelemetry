@@ -59,7 +59,7 @@ The values of parameters that hold secrets, such as `token_auth` and passwords, 
 
 ## Requirements
 
-- At least PHP 8.0 to install the plugin.
+- At least PHP 8.1 to install the plugin.
 
 ### OpenTelemetry for PHP
 

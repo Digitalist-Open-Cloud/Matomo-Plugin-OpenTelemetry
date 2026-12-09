@@ -1,11 +1,11 @@
 {
   "name": "OpenTelemetry",
   "description": "OpenTelemetry for Matomo",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "theme": false,
   "require": {
-    "php": ">=8.0.0",
-    "matomo": ">=5.0.0-alpha,<6.0.0-b1"
+    "php": ">=8.1.0",
+    "matomo": ">=6.0.0-b1,<7.0.0-b1"
   },
   "authors": [
     {

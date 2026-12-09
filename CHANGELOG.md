@@ -30,6 +30,7 @@
 
 ### Changed
 
+- Requires Matomo 6 and PHP 8.1.
 - A span of a request is named after its module and action, as `GET CoreHome.index`, and not
   after its address. The address is in the attribute `http.url`.
 - The span of an API method is named after the plugin and method, as `API VisitsSummary.get`.
