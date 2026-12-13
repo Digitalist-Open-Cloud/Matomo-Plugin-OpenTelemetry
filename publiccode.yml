@@ -1,0 +1,46 @@
+publiccodeYmlVersion: "0"
+
+name: "OpenTelemetry for Matomo"
+url: "https://github.com/Digitalist-Open-Cloud/Matomo-Plugin-OpenTelemetry"
+platforms:
+  - web
+categories:
+  - it-management
+developmentStatus: beta
+softwareType: addon
+
+organisation:
+  uri: "https://digitalist.cloud"
+  name: Digitalist Open Cloud
+
+description:
+  en:
+    shortDescription: "Measures Matomo itself with OpenTelemetry: traces, logs and errors from PHP and from the user interface in the browser."
+    longDescription: |
+      OpenTelemetry for Matomo measures how Matomo itself performs: requests that take a long
+      time, the response of the user interface and errors. It takes no part in tracking
+      visitors. The telemetry is sent to any backend that supports OpenTelemetry, an open
+      standard. Telemetry from PHP needs the OpenTelemetry PHP extension and Composer packages
+      that are installed next to the plugin.
+    features:
+      - "Traces of requests, API methods and calls to other servers"
+      - "Matomo's log sent as OpenTelemetry logs"
+      - "Telemetry from the user interface in the browser"
+      - "Secrets are masked before they are sent"
+      - "Works with any OpenTelemetry backend"
+
+legal:
+  license: GPL-3.0-or-later
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Digitalist Open Cloud
+      email: cloud@digitalist.com
+
+localisation:
+  localisationReady: true
+  availableLanguages:
+    - en
+    - fr
+    - sv
